@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="searchApp">
+<head>
+<meta charset="UTF-8">
+<title>Student Search System</title>
+
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+    margin:0;
+}
+
+.container{
+    width:90%;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+h2{
+    text-align:center;
+    color:#2c5364;
+}
+
+.filters{
+    display:flex;
+    gap:15px;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+}
+
+input, select{
+    padding:10px;
+    border-radius:6px;
+    border:1px solid #ccc;
+    font-size:14px;
+}
+
+input{
+    flex:1;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#2c5364;
+    color:white;
+    padding:12px;
+}
+
+td{
+    padding:10px;
+    text-align:center;
+}
+
+tr:nth-child(even){
+    background:#f2f2f2;
+}
+
+tr:hover{
+    background:#d6f0ff;
+}
+
+.no-result{
+    text-align:center;
+    color:red;
+    font-weight:bold;
+    margin-top:15px;
+}
+
+@media(max-width:768px){
+    .filters{
+        flex-direction:column;
+    }
+}
+</style>
+</head>
+
+<body ng-controller="SearchController">
+
+<div class="container">
+<h2>STUDENTS DETAILS</h2>
+
+<div class="filters">
+
+<input type="text" placeholder="Search by name or course..."
+       ng-model="searchText">
+
+<select ng-model="selectedCourse">
+    <option value="">All Courses</option>
+    <option ng-repeat="course in courses">{{course}}</option>
+</select>
+
+<select ng-model="selectedCity">
+    <option value="">All Cities</option>
+    <option ng-repeat="city in cities">{{city}}</option>
+</select>
+
+</div>
+
+<table>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Course</th>
+<th>City</th>
+</tr>
+
+<tr ng-repeat="student in students 
+    | filter:searchText 
+    | filter:{course:selectedCourse} 
+    | filter:{city:selectedCity}">
+    
+<td>{{student.id}}</td>
+<td>{{student.name}}</td>
+<td>{{student.course}}</td>
+<td>{{student.city}}</td>
+
+</tr>
+</table>
+
+<div class="no-result"
+     ng-if="(students 
+     | filter:searchText 
+     | filter:{course:selectedCourse} 
+     | filter:{city:selectedCity}).length==0">
+No results found
+</div>
+
+</div>
+
+<script>
+var app = angular.module("searchApp", []);
+
+app.controller("SearchController", function($scope) {
+
+$scope.students = [
+
+{id:1,name:"Sneha Yadav",course:"Computer Engineering",city:"Pune"},
+{id:2,name:"Rahul Sharma",course:"Mechanical Engineering",city:"Mumbai"},
+{id:3,name:"Priya Patil",course:"Information Technology",city:"Nashik"},
+{id:4,name:"Amit Joshi",course:"Civil Engineering",city:"Nagpur"},
+{id:5,name:"Neha Singh",course:"Electronics",city:"Delhi"},
+{id:6,name:"Rohan Desai",course:"IT",city:"Kolhapur"},
+{id:7,name:"Anjali Mehta",course:"Computer Engineering",city:"Pune"},
+{id:8,name:"Karan Verma",course:"Mechanical Engineering",city:"Mumbai"},
+{id:9,name:"Pooja Shah",course:"Civil Engineering",city:"Nashik"},
+{id:10,name:"Aditya Rao",course:"IT",city:"Nagpur"},
+{id:11,name:"Simran Kaur",course:"Electronics",city:"Delhi"},
+{id:12,name:"Yash Patil",course:"Computer Engineering",city:"Pune"},
+{id:13,name:"Tanvi Kulkarni",course:"Information Technology",city:"Mumbai"},
+{id:14,name:"Omkar Jadhav",course:"Civil Engineering",city:"Kolhapur"},
+{id:15,name:"Nikita Joshi",course:"Mechanical Engineering",city:"Nagpur"},
+{id:16,name:"Arjun Singh",course:"IT",city:"Delhi"},
+{id:17,name:"Ritika More",course:"Electronics",city:"Pune"},
+{id:18,name:"Harsh Agrawal",course:"Computer Engineering",city:"Mumbai"},
+{id:19,name:"Divya Nair",course:"Information Technology",city:"Nashik"},
+{id:20,name:"Manish Yadav",course:"Civil Engineering",city:"Nagpur"},
+{id:21,name:"Shruti Deshmukh",course:"IT",city:"Pune"},
+{id:22,name:"Vikas Sharma",course:"Mechanical Engineering",city:"Delhi"},
+{id:23,name:"Ananya Gupta",course:"Electronics",city:"Mumbai"},
+{id:24,name:"Ritesh Patil",course:"Computer Engineering",city:"Kolhapur"},
+{id:25,name:"Megha Jain",course:"Information Technology",city:"Pune"},
+{id:26,name:"Sahil Khan",course:"Civil Engineering",city:"Nashik"},
+{id:27,name:"Kritika Das",course:"Mechanical Engineering",city:"Mumbai"},
+{id:28,name:"Abhishek Roy",course:"IT",city:"Nagpur"},
+{id:29,name:"Payal Mishra",course:"Electronics",city:"Delhi"},
+{id:30,name:"Tushar Shinde",course:"Computer Engineering",city:"Pune"},
+{id:31,name:"Isha Verma",course:"Information Technology",city:"Mumbai"},
+{id:32,name:"Nikhil Bansal",course:"Civil Engineering",city:"Kolhapur"},
+{id:33,name:"Komal Chavan",course:"Mechanical Engineering",city:"Nashik"},
+{id:34,name:"Deepak Kumar",course:"IT",city:"Delhi"},
+{id:35,name:"Bhavana Reddy",course:"Electronics",city:"Pune"},
+{id:36,name:"Sagar Pawar",course:"Computer Engineering",city:"Mumbai"},
+{id:37,name:"Preeti Sharma",course:"Information Technology",city:"Nagpur"},
+{id:38,name:"Ravi Thakur",course:"Civil Engineering",city:"Delhi"},
+{id:39,name:"Sonali Patil",course:"Mechanical Engineering",city:"Pune"},
+{id:40,name:"Aakash Gupta",course:"IT",city:"Kolhapur"},
+{id:41,name:"Mitali Shah",course:"Electronics",city:"Mumbai"},
+{id:42,name:"Raj Mehra",course:"Computer Engineering",city:"Nashik"},
+{id:43,name:"Snehal Patil",course:"Information Technology",city:"Pune"},
+{id:44,name:"Mohit Jain",course:"Civil Engineering",city:"Nagpur"},
+{id:45,name:"Tejaswini Rao",course:"Mechanical Engineering",city:"Delhi"},
+{id:46,name:"Vivek Sinha",course:"IT",city:"Mumbai"},
+{id:47,name:"Riya Kapoor",course:"Electronics",city:"Kolhapur"},
+{id:48,name:"Chirag Patel",course:"Computer Engineering",city:"Pune"},
+{id:49,name:"Ankita Sharma",course:"Information Technology",city:"Nashik"},
+{id:50,name:"Siddharth Kulkarni",course:"Civil Engineering",city:"Mumbai"}
+
+];
+
+$scope.courses = [...new Set($scope.students.map(s => s.course))];
+$scope.cities = [...new Set($scope.students.map(s => s.city))];
+
+});
+</script>
+
+</body>
+</html>
